@@ -18,7 +18,7 @@ difference across them. At these pressures the gas is far from ideal, heat excha
 cylinder wall matters, and the delivered flow depends on how the valves move. The CFD resolves the
 in-cylinder flow and pressure fields that a 0-D model can only average.
 
-## What the model does
+## What I did
 
 - Dynamic mesh that follows the piston motion through the full cycle.
 - Transient pressure-based PISO solver in ANSYS Fluent, with k-omega SST turbulence.
@@ -37,7 +37,7 @@ in-cylinder flow and pressure fields that a 0-D model can only average.
   <br><em>Computational domain and mesh.</em>
 </p>
 
-## Flow fields
+## Results
 
 <p align="center">
   <img src="media/cfd-velocity.gif" alt="Velocity magnitude on the cut plane over the cycle" width="100%">
@@ -50,14 +50,23 @@ in-cylinder flow and pressure fields that a 0-D model can only average.
   <br><em>Pressure and velocity on the cut plane at selected crank angles.</em>
 </p>
 
-## Related pages
+## Conclusions
 
-[Check valve CFD](https://github.com/astralisxx/check-valve-cfd) and
-[Compressor heat transfer](https://github.com/astralisxx/compressor-heat-transfer) cover the valve
-and the wall heat transfer in depth. The 0-D model also runs inside the
-[LOGOS-YB690 Booster](https://github.com/astralisxx/logos-yb690-booster) desktop simulator.
+- In every phase of the cycle the in-cylinder pressure varies by less than 1 % across the domain, which supports the uniform-pressure assumption of the 0-D model.
+- The CFD closes the cycle-averaged suction-versus-discharge mass balance to within 1.2 %.
+- CFD and 0-D model agree on peak pressure within 0.2 bar and on both valve-opening angles within 5° of crank angle, so the shared valve sub-models are implemented consistently.
+- The CFD delivers about 37 % more gas than the 0-D model, mainly because heat exchange stays in the wall boundary layer and the residual gas re-expands more steeply.
+- Delivered mass flow is the output most sensitive to how the sub-models are implemented; the CFD adds value mainly for local features, such as jets in the valve passages, that a 0-D model cannot resolve.
 
 ## Related work
+
+The valve and wall heat-transfer inputs are characterised in [High-pressure check valves](https://github.com/astralisxx/check-valve-cfd)
+and [Compressor heat transfer](https://github.com/astralisxx/compressor-heat-transfer); the 0-D model runs inside the
+[LOGOS-YB690 Booster](https://github.com/astralisxx/logos-yb690-booster) simulator. Earlier 2-D CFD model:
+[ICCHMT 2025 paper](https://doi.org/10.1007/978-3-032-16138-3_36).
+
+<details>
+<summary>Publications</summary>
 
 - A. B. Şimşek, B. Erdoğan, N. B. Üner, "Computational Design of a High-Pressure Compressor and Its
   Experimental Validation", ICCHMT 2025, Lecture Notes in Mechanical Engineering, Springer,
@@ -70,7 +79,9 @@ and the wall heat transfer in depth. The 0-D model also runs inside the
   METU, 2026.
 - A journal manuscript on the 0-D and 3-D models is in preparation.
 
-## Files
+</details>
+
+## Source and copyright
 
 This repository holds only this page and its figures. The Fluent case, the user-defined functions
 and the MATLAB models are private.
