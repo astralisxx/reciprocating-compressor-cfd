@@ -58,6 +58,36 @@ in-cylinder flow and pressure fields that a 0-D model can only average.
 - The CFD delivers about 37 % more gas than the 0-D model, mainly because heat exchange stays in the wall boundary layer and the residual gas re-expands more steeply.
 - Delivered mass flow is the output most sensitive to how the sub-models are implemented; the CFD adds value mainly for local features, such as jets in the valve passages, that a 0-D model cannot resolve.
 
+## Two-stage extension
+
+The case was later rebuilt in OpenFOAM and extended to the whole two-stage machine, from 40 to 690 bar,
+with the four check-valve bodies and the interstage pipe resolved in 3-D. It is compared cycle by cycle
+with the two-stage digital twin of the same machine, which makes the same modelling choices, so the
+differences come from what the 3-D model resolves.
+
+<p align="center">
+  <img src="media/twostage-pressure.gif" alt="Pressure in the whole two-stage machine over one cycle" width="100%">
+  <br><em>Pressure over one cycle: stage 1, the interstage pipe and stage 2.</em>
+</p>
+
+<p align="center">
+  <img src="media/twostage-temperature.gif" alt="Temperature in the whole two-stage machine over one cycle" width="100%">
+  <br><em>Temperature over the same cycle: the hot gas delivered by stage 1 moves along the pipe as a plug and cools.</em>
+</p>
+
+<p align="center">
+  <img src="media/twostage-velocity-stage1.gif" alt="Velocity magnitude on the stage-1 mid-plane" width="49%">
+  <img src="media/twostage-velocity-stage2.gif" alt="Velocity magnitude on the stage-2 mid-plane" width="49%">
+  <br><em>Velocity magnitude on the mid-plane of stage 1 (left) and stage 2 (right): the suction and discharge jets through the riser.</em>
+</p>
+
+- The zone pressures follow the digital twin to about a bar, and the pressure is uniform along the
+  interstage pipe except for a short wave after each delivery; the temperature along the pipe is not uniform.
+- Resolving the gas film near the cylinder wall lowers the effective heat loss of the first stage, so its
+  gas runs hotter and it draws about 16 % more gas than the lumped model predicts.
+- The results shown are from the second cycle after the twin's state; the first stage is close to
+  periodic, while the second stage is still settling.
+
 ## Related work
 
 The valve and wall heat-transfer inputs are characterised in [High-pressure check valves](https://github.com/astralisxx/check-valve-cfd)
@@ -83,8 +113,8 @@ and [Compressor heat transfer](https://github.com/astralisxx/compressor-heat-tra
 
 ## Source and copyright
 
-This repository holds only this page and its figures. The Fluent case, the user-defined functions
-and the MATLAB models are private.
+This repository holds only this page and its figures. The Fluent and OpenFOAM cases, the user-defined
+functions and the MATLAB models are private.
 
 Copyright (c) 2026 Ahmet Berkay Şimşek. All rights reserved. The figures and animations may not be
 reused without permission.
